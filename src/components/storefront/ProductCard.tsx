@@ -25,7 +25,7 @@ function ProductCardInner({ product }: ProductCardProps) {
   const regularPrice = firstVariant?.price != null ? firstVariant.price : product.price;
   const salePrice = firstVariant ? (firstVariant.sale_price != null ? firstVariant.sale_price : null) : product.sale_price;
   const price = (salePrice != null && salePrice > 0) ? salePrice : regularPrice;
-  const hasDiscount = Boolean(salePrice != null && regularPrice > salePrice);
+  const hasDiscount = Boolean(salePrice != null && salePrice > 0 && regularPrice > salePrice);
 
   // Total stock across variants or product stock
   const effectiveStock = product.variants && product.variants.length > 0
@@ -139,7 +139,7 @@ function ProductCardInner({ product }: ProductCardProps) {
               ₹{price}
             </span>
             {hasDiscount && (
-              <span className="text-xs text-slate-400 line-through">₹{product.price}</span>
+              <span className="text-xs text-slate-400 line-through">₹{regularPrice}</span>
             )}
           </div>
 

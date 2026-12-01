@@ -442,6 +442,7 @@ export async function getProducts(options?: {
           images: Array.isArray(p.images)
             ? p.images.sort((a: any, b: any) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
             : [],
+          variants: Array.isArray(p.variants) ? p.variants.map(normalizeVariant) : [],
         }));
         setCached(cacheKey, result);
         return result;

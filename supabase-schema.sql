@@ -118,6 +118,9 @@ create table if not exists public.product_variants (
     stock integer default 0
 );
 
+-- Ensure sale_price column exists on pre-existing product_variants tables
+alter table public.product_variants add column if not exists sale_price numeric(10, 2);
+
 -- 7. HERO SLIDES
 create table if not exists public.hero_slides (
     id uuid primary key default gen_random_uuid(),

@@ -1042,7 +1042,7 @@ export function ProductForm({
                       Regular Price (₹) *
                     </label>
                     <div className="relative">
-                      <span className="absolute left-2 top-1/2 -translate-y-1/2 text-xs text-slate-400">₹</span>
+                      <span className="absolute left-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">₹</span>
                       <input
                         type="number"
                         min="0"
@@ -1062,7 +1062,7 @@ export function ProductForm({
                       Sale Price (₹)
                     </label>
                     <div className="relative">
-                      <span className="absolute left-2 top-1/2 -translate-y-1/2 text-xs text-slate-400">₹</span>
+                      <span className="absolute left-2 top-1/2 -translate-y-1/2 text-xs text-slate-400 pointer-events-none">₹</span>
                       <input
                         type="number"
                         min="0"

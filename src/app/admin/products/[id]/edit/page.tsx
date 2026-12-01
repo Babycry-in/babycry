@@ -3,6 +3,9 @@ import { notFound } from 'next/navigation';
 import { getProductById, getCategories, getSubcategories } from '@/lib/data/db-service';
 import { ProductForm } from '@/components/admin/ProductForm';
 
+export const dynamic = 'force-dynamic';
+export const revalidate = 0;
+
 interface Props {
   params: Promise<{ id: string }>;
 }
